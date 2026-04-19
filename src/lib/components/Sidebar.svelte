@@ -1,5 +1,5 @@
 <script>
-  import { Sun, Star, CalendarDays, Home, List, Plus, ChevronDown, ChevronRight, X, Trash2, Pencil, Check, Palette } from '@lucide/svelte';
+  import { Sun, Star, CalendarDays, Home, List, Plus, ChevronDown, ChevronRight, X, Trash2, Pencil, Check, Settings, Palette } from '@lucide/svelte';
   import SearchBar from './SearchBar.svelte';
   import ConfirmDialog from './ConfirmDialog.svelte';
   import ThemeSettings from './ThemeSettings.svelte';
@@ -23,6 +23,7 @@
   let editingListName = $state('');
   let confirmDeleteList = $state(null);
   let showThemeSettings = $state(false);
+  let showProfileMenu = $state(false);
 
   const smartLists = $derived(getSmartLists());
   const customLists = $derived(getCustomLists());
@@ -104,31 +105,56 @@
   <!-- Header -->
   <div class="p-4 pb-2">
     <div class="flex items-center justify-between mb-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-accent/20 flex items-center justify-center">
-          <span class="text-accent font-semibold text-sm">R</span>
-        </div>
-        <div class="min-w-0">
-          <p class="text-sm font-medium text-text-primary truncate">Rohan Nikumbh</p>
-          <p class="text-xs text-text-muted truncate">My Tasks</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1">
+      <!-- Clickable profile area -->
+      <div class="relative flex-1 min-w-0">
         <button
-          class="text-text-muted hover:text-accent transition-colors p-1.5 rounded-lg hover:bg-bg-hover cursor-pointer"
-          onclick={() => { showThemeSettings = true; }}
-          aria-label="Appearance settings"
+          onclick={() => { showProfileMenu = !showProfileMenu; }}
+          class="flex items-center gap-3 w-full text-left cursor-pointer rounded-lg p-1 -m-1 hover:bg-bg-hover transition-colors"
+          id="profile-btn"
         >
-          <Palette size={18} />
+          <div class="w-9 h-9 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
+            <span class="text-accent font-semibold text-sm">R</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-text-primary truncate">Rohan Nikumbh</p>
+            <p class="text-xs text-text-muted truncate">My Tasks</p>
+          </div>
         </button>
-        <button
-          class="lg:hidden text-text-muted hover:text-text-primary transition-colors p-1.5 cursor-pointer"
-          onclick={onclose}
-          aria-label="Close sidebar"
-        >
-          <X size={20} />
-        </button>
+
+        <!-- Profile dropdown menu -->
+        {#if showProfileMenu}
+          <div class="fixed inset-0 z-40" onclick={() => { showProfileMenu = false; }} role="presentation"></div>
+          <div
+            class="absolute left-0 top-full mt-1 w-56 bg-bg-surface border border-border rounded-xl shadow-xl overflow-hidden z-50"
+            style="animation: scale-in 0.15s ease-out"
+          >
+            <div class="p-1">
+              <button
+                onclick={() => { showThemeSettings = true; showProfileMenu = false; }}
+                class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+              >
+                <Palette size={16} />
+                Appearance
+              </button>
+              <button
+                onclick={() => { showProfileMenu = false; }}
+                class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+              >
+                <Settings size={16} />
+                Settings
+              </button>
+            </div>
+          </div>
+        {/if}
       </div>
+
+      <button
+        class="lg:hidden text-text-muted hover:text-text-primary transition-colors p-1.5 cursor-pointer shrink-0"
+        onclick={onclose}
+        aria-label="Close sidebar"
+      >
+        <X size={20} />
+      </button>
     </div>
 
     <!-- Search -->

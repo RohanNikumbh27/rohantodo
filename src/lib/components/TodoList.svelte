@@ -1,9 +1,10 @@
 <script>
-  import { Menu, MoreHorizontal, ListChecks, Trash2 } from '@lucide/svelte';
+  import { Menu, MoreHorizontal, ListChecks, Trash2, Palette } from '@lucide/svelte';
   import TodoItem from './TodoItem.svelte';
   import AddTask from './AddTask.svelte';
   import BulkActions from './BulkActions.svelte';
   import ConfirmDialog from './ConfirmDialog.svelte';
+  import ThemeSettings from './ThemeSettings.svelte';
   import {
     getActiveListId,
     getListById,
@@ -27,6 +28,7 @@
   let showDeleteAllConfirm = $state(false);
   let showMenu = $state(false);
   let showCompletedSection = $state(true);
+  let showThemeSettings = $state(false);
 
   function toggleSelect(id) {
     const next = new Set(selectedIds);
@@ -116,21 +118,31 @@
             class="absolute right-0 top-full mt-1 w-48 bg-bg-surface border border-border rounded-xl shadow-xl overflow-hidden z-30"
             style="animation: scale-in 0.15s ease-out"
           >
+          <div class="p-1">
             <button
               onclick={() => { selectMode = !selectMode; if (!selectMode) cancelSelectMode(); showMenu = false; }}
-              class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary transition-colors cursor-pointer"
+              class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary rounded-lg transition-colors cursor-pointer"
             >
               <ListChecks size={16} />
               {selectMode ? 'Cancel Selection' : 'Select Tasks'}
             </button>
             <button
+              onclick={() => { showThemeSettings = true; showMenu = false; }}
+              class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+            >
+              <Palette size={16} />
+              Change Theme...
+            </button>
+            <div class="h-px bg-border my-1 mx-2"></div>
+            <button
               onclick={() => { showDeleteAllConfirm = true; showMenu = false; }}
-              class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-danger hover:bg-danger-soft transition-colors cursor-pointer"
+              class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-danger hover:bg-danger-soft rounded-lg transition-colors cursor-pointer"
               disabled={tasks.length === 0}
             >
               <Trash2 size={16} />
               Delete All Tasks
             </button>
+          </div>
           </div>
 
           <!-- Close menu on outside click -->
@@ -219,3 +231,6 @@
   onconfirm={handleDeleteAll}
   oncancel={() => { showDeleteAllConfirm = false; }}
 />
+
+<ThemeSettings open={showThemeSettings} onclose={() => { showThemeSettings = false; }} />
+
