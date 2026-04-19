@@ -47,7 +47,7 @@
   {#if selectMode}
     <button
       onclick={(e) => { e.stopPropagation(); ontoggleselect(task.id); }}
-      class="shrink-0 w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-150 cursor-pointer
+      class="shrink-0 w-[18px] h-[18px] rounded-[4px] border-2 flex items-center justify-center transition-all duration-150 cursor-pointer
         {selected ? 'bg-accent border-accent' : 'border-text-muted/40 hover:border-accent/60'}"
       aria-label="Select task"
     >
